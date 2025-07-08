@@ -1,3 +1,7 @@
+#include <string>
+#include <iomanip>
+#include <sstream>
+#include <cmath>
 
 #include "assets.h"
 #include "game.h"
@@ -6,19 +10,14 @@ Game::Game(Player *_player, int _numFrogs, Assets *_assets)
     : assets(_assets), player(_player), numOfFrogs(_numFrogs)
 {
     currentGameState = GAMEPLAY;
-    numOfItems = 0;
+    time = 0;
 
     for (int i = 0; i < numOfFrogs; i++)
     {
         spawnFrog(player->getMunition());
     }
 
-    // for (int i = 0; i < numOfItems; i++)
-    // {
-    //     spawnItem();
-    // }
-
-    retryButton = {(float)screenWidth / 2 - 130, (float)screenHeight / 2 + 50, 260, 60};
+    retryButton = {(float)screenWidth / 2 - 130, (float)screenHeight / 2 + 110, 260, 60};
 }
 
 void Game::spawnFrog(int bullets)
@@ -59,7 +58,7 @@ void Game::spawnItem()
 
 void Game::ResetGame()
 {
-    numOfItems = 0;
+    time = 0;
 
     player->setMunition(10);
     player->setScore(0);
@@ -94,13 +93,20 @@ void Game::handleGameplayLogic(float deltaTime)
         }
     }
 
+    std::cout << "time " << static_cast<int>(time) << std::endl;
+    if (static_cast<int>(time) >= 30 &&
+        static_cast<int>(time) % 30 == 0 &&
+        items.empty())
+    {
+        spawnItem();
+    }
+
     for (auto &item : items)
     {
         item.update();
         if (item.x > screenWidth + item.width)
         {
             item.clear(false);
-            spawnItem();
         }
     }
 
@@ -177,7 +183,6 @@ void Game::handleGameplayLogic(float deltaTime)
                 Vector2 pos = (Vector2){item.x + item.width / 2, item.y + item.height / 2};
                 floatingTexts.emplace_back(pos, 6, GREEN, 1.5f);
                 item.clear(true);
-                spawnItem();
 
                 // PlaySound(assets->frogAudio);
                 break;
@@ -282,20 +287,43 @@ void Game::handleGameOverGraphics()
 
     const char *gameOverText = "GAME OVER!";
     int gameOverTextWidth = MeasureText(gameOverText, 60);
-    Vector2 gameOverTextPos = (Vector2){(float)((screenWidth / 2) - (gameOverTextWidth / 2)), (float)(screenHeight / 2 - 100)};
+    Vector2 gameOverTextPos = (Vector2){
+        (float)((screenWidth / 2) - (gameOverTextWidth / 2)),
+        (float)(screenHeight / 2 - 100)};
     DrawTextEx(assets->customFont, gameOverText, gameOverTextPos, fontSize * 2, 0, RED);
+
+    int integer_seconds = static_cast<int>(time);
+    int minutes = integer_seconds / 60;
+    int remaining_seconds = integer_seconds % 60;
+
+    std::ostringstream oss;
+    oss << minutes << "m ";
+    oss << std::setfill('0') << std::setw(2) << remaining_seconds << "s";
+    std::string timeText = "Time: " + oss.str();
+
+    int timeTextWidth = MeasureText(timeText.c_str(), fontSize);
+    Vector2 timeTextTextPos = (Vector2){
+        (float)((screenWidth / 2) - (timeTextWidth / 2)),
+        (float)(screenHeight / 2)};
+    DrawTextEx(assets->customFont, timeText.c_str(), timeTextTextPos, fontSize, 0, WHITE);
 
     std::string finalScoreText = "Score: " + std::to_string(player->getScore());
     int finalScoreTextWidth = MeasureText(finalScoreText.c_str(), fontSize);
-    Vector2 finalScoreTextPos = (Vector2){(float)((screenWidth / 2) - (finalScoreTextWidth / 2)), (float)(screenHeight / 2 - 20)};
+    Vector2 finalScoreTextPos = (Vector2){
+        (float)((screenWidth / 2) - (finalScoreTextWidth / 2)),
+        (float)(screenHeight / 2 + 30)};
     DrawTextEx(assets->customFont, finalScoreText.c_str(), finalScoreTextPos, fontSize, 0, WHITE);
 
     std::string frogsKilledText = "Frogs: " + std::to_string(player->getFrogsKilled());
     int frogsKilledTextWidth = MeasureText(frogsKilledText.c_str(), fontSize);
-    Vector2 frogsKilledTextPos = (Vector2){(float)((screenWidth / 2) - (frogsKilledTextWidth / 2)), (float)(screenHeight / 2 + 10)};
+    Vector2 frogsKilledTextPos = (Vector2){
+        (float)((screenWidth / 2) - (frogsKilledTextWidth / 2)),
+        (float)(screenHeight / 2 + 60)};
     DrawTextEx(assets->customFont, frogsKilledText.c_str(), frogsKilledTextPos, fontSize, 0, WHITE);
 
     DrawRectangleRec(retryButton, Fade(GREEN, 0.2f));
-    Vector2 retryButtonPos = (Vector2){retryButton.x + (retryButton.width / 2) - (retryTextWidth / 2), retryButton.y + (retryButton.height / 2) - (retryTextFontSize / 2)};
+    Vector2 retryButtonPos = (Vector2){
+        retryButton.x + (retryButton.width / 2) - (retryTextWidth / 2),
+        retryButton.y + (retryButton.height / 2) - (retryTextFontSize / 2)};
     DrawTextEx(assets->customFont, retryText, retryButtonPos, retryTextFontSize, 0, WHITE);
 }

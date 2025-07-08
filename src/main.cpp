@@ -18,8 +18,8 @@ int main()
 
     while (!WindowShouldClose())
     {
-        float deltaTime = GetFrameTime();
         UpdateMusicStream(assets.themeSong);
+        float deltaTime = GetFrameTime();
 
         BeginDrawing();
         ClearBackground(bkgColor);
@@ -28,6 +28,7 @@ int main()
         case GAMEPLAY:
             game.handleGameplayLogic(deltaTime);
             game.handleGameplayGraphics();
+            game.time += deltaTime;
             break;
 
         case GAMEOVER:

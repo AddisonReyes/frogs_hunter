@@ -18,8 +18,8 @@ enum ItemType
 class Item
 {
 protected:
-    Texture2D sprite;
     Texture2D lilyPad;
+    Texture2D sprite;
     Assets *assets;
     ItemType item;
 
