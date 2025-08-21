@@ -1,0 +1,106 @@
+[gd_scene load_steps=6 format=3 uid="uid://vf00rumb4bu4"]
+
+[ext_resource type="AudioStream" uid="uid://vpubebls2eh2" path="res://assets/audio/theme.wav" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://b7ejqnbb27wlf" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://rm7klgduixf7" path="res://assets/shaders/water_shader.tscn" id="2_iywne"]
+[ext_resource type="PackedScene" uid="uid://dq0e606foille" path="res://assets/shaders/vhs_shader.tscn" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://dbr8dbhsge6mm" path="res://scripts/spawner.gd" id="3_lnu2h"]
+
+[node name="Game" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_yqjtg")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="WaterShader" parent="Background" instance=ExtResource("2_iywne")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReferenceRect3" type="ReferenceRect" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReferenceRect" type="ReferenceRect" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+
+[node name="ExitButton" type="Button" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+
+[node name="ReferenceRect2" type="ReferenceRect" parent="CanvasLayer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReferenceRect4" type="ReferenceRect" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+process_mode = 1
+stream = ExtResource("1_uwrxv")
+autoplay = true
+
+[node name="Spawner" type="Node2D" parent="."]
+process_mode = 1
+script = ExtResource("3_lnu2h")
+
+[node name="Timer" type="Timer" parent="Spawner"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer2" type="Timer" parent="Spawner"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer3" type="Timer" parent="Spawner"]
+wait_time = 3.0
+autostart = true
+
+[node name="Shader" type="CanvasLayer" parent="."]
+
+[node name="VHSShader" parent="Shader" instance=ExtResource("2_lbhrr")]
+mouse_filter = 2
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Spawner/Timer2" to="Spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Spawner/Timer3" to="Spawner" method="_on_timer_timeout"]
