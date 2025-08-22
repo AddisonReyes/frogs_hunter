@@ -1,10 +1,26 @@
-[gd_scene load_steps=12 format=3 uid="uid://vf00rumb4bu4"]
+[gd_scene load_steps=13 format=3 uid="uid://vf00rumb4bu4"]
 
 [ext_resource type="AudioStream" uid="uid://vpubebls2eh2" path="res://assets/audio/theme.wav" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://b7ejqnbb27wlf" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://rm7klgduixf7" path="res://assets/shaders/water_shader.tscn" id="2_iywne"]
 [ext_resource type="PackedScene" uid="uid://dq0e606foille" path="res://assets/shaders/vhs_shader.tscn" id="2_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://bnl5g22unjbaw" path="res://assets/audio/gameOver.wav" id="2_p57ef"]
 [ext_resource type="Script" uid="uid://dbr8dbhsge6mm" path="res://scripts/spawner.gd" id="3_lnu2h"]
+
+[sub_resource type="Animation" id="Animation_p57ef"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interface/VBoxContainer/ScoreLabel:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_iywne"]
 resource_name = "high_score"
@@ -23,12 +39,18 @@ tracks/0/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 1, 0, 1), Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_p57ef"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
+_data = {
+&"RESET": SubResource("Animation_p57ef"),
+&"high_score": SubResource("Animation_iywne")
+}
+
+[sub_resource type="Animation" id="Animation_gee14"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Interface/VBoxContainer/ScoreLabel:theme_override_colors/font_color")
+tracks/0/path = NodePath("Interface/VBoxContainer/BulletsLabel:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -36,12 +58,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
-_data = {
-&"RESET": SubResource("Animation_p57ef"),
-&"high_score": SubResource("Animation_iywne")
 }
 
 [sub_resource type="Animation" id="Animation_u5sy4"]
@@ -59,21 +75,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_gee14"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Interface/VBoxContainer/BulletsLabel:theme_override_colors/font_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0tnpc"]
@@ -98,6 +99,9 @@ libraries = {
 
 [node name="GameOverTimer" type="Timer" parent="."]
 wait_time = 3.0
+
+[node name="GameOverAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_p57ef")
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1

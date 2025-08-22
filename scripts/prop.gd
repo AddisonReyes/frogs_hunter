@@ -1,0 +1,62 @@
+extends Area2D
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var death_audio: AudioStreamPlayer2D = $DeathAudio
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var lily_pad: Sprite2D = $LilyPad
+
+var extra_speed: float = 0.0
+var speed: float = 32.0
+var bullets: int = 0
+var score: int = -1
+
+
+func _ready() -> void:
+	var prop_n = randi_range(1, 3)
+	
+	match (prop_n):
+		1:
+			pass
+		2:
+			pass
+		3:
+			pass
+		_:
+			pass
+
+
+func _process(delta: float) -> void:
+	position.x += (speed + extra_speed) * delta
+
+
+func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if visible:
+		if event is not InputEventMouseButton:
+			return
+		
+		if event.button_index != MOUSE_BUTTON_LEFT and not event.pressed:
+			return
+		
+		if not death_audio.is_playing():
+			get_parent().get_parent().score += score
+			get_parent().get_parent().bullets += bullets
+			death_audio.play()
+			visible = false
+
+
+func _on_mouse_entered() -> void:
+	animation_player.play("mouse_entered")
+
+
+func _on_mouse_exited() -> void:
+	animation_player.pause()
+	sprite_2d.modulate = Color(1, 1, 1)
+	lily_pad.modulate = Color(1, 1, 1)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	animation_player.play("mouse_entered")
+
+
+func _on_death_audio_finished() -> void:
+	queue_free()

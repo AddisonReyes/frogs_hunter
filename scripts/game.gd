@@ -4,9 +4,11 @@ extends Node2D
 @onready var score_animation_player: AnimationPlayer = $ScoreAnimationPlayer
 @onready var bullets_label: Label = $Interface/VBoxContainer/BulletsLabel
 @onready var score_label: Label = $Interface/VBoxContainer/ScoreLabel
+@onready var game_over_audio: AudioStreamPlayer2D = $GameOverAudio
 @onready var game_over_label: Label = $Interface/GameOverLabel
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var game_over_timer: Timer = $GameOverTimer
+@onready var spawner: Node2D = $Spawner
 
 var game_over: bool = false
 var bullets: int = 10
@@ -72,12 +74,16 @@ func _process(delta: float) -> void:
 			bullets_animation_player.stop()
 			bullets_label.add_theme_color_override("font_colot", Color(1, 0, 0)) 
 			game_over_timer.start()
+			game_over_audio.play()
 			game_over = true
 		elif bullets <= 5:
 			bullets_animation_player.play("few_bullets")
 		elif bullets > 5:
 			bullets_animation_player.stop()
 			bullets_label.add_theme_color_override("font_colot", Color(1, 1, 1)) 
+		
+		spawner.extra_speed = score / 16
+		print(spawner.extra_speed)
 	else:
 		game_over_label.visible = true
 
