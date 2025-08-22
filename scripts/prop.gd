@@ -4,6 +4,9 @@ extends Area2D
 @onready var death_audio: AudioStreamPlayer2D = $DeathAudio
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var lily_pad: Sprite2D = $LilyPad
+@onready var timer: Timer = $Timer
+
+const LILY_PAD_ANIM = preload("res://scenes/lily_pad_anim.tscn")
 
 var extra_speed: float = 0.0
 var speed: float = 32.0
@@ -26,7 +29,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	position.x += (speed + extra_speed) * delta
+	var vel = speed + extra_speed
+	position.x += vel * delta
 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -60,3 +64,12 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 func _on_death_audio_finished() -> void:
 	queue_free()
+
+
+func _on_timer_timeout() -> void:
+	var entity = LILY_PAD_ANIM.instantiate()
+	entity.global_position = lily_pad.global_position
+	entity.z_index = -1
+	
+	get_parent().add_child(entity)
+	timer.start()

@@ -11,6 +11,7 @@ func _ready():
 	score_label.text = "Score: " + str(score)
 	if score == high_score and high_score > 0:
 		animation_player.play("high_score")
+		score_label.text = "New high score: " + str(score)
 
 
 func load_data():

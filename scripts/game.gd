@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var bullets_animation_player: AnimationPlayer = $BulletsAnimationPlayer
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var score_animation_player: AnimationPlayer = $ScoreAnimationPlayer
 @onready var bullets_label: Label = $Interface/VBoxContainer/BulletsLabel
 @onready var score_label: Label = $Interface/VBoxContainer/ScoreLabel
@@ -82,8 +83,7 @@ func _process(delta: float) -> void:
 			bullets_animation_player.stop()
 			bullets_label.add_theme_color_override("font_colot", Color(1, 1, 1)) 
 		
-		spawner.extra_speed = score / 16
-		print(spawner.extra_speed)
+		spawner.extra_speed = score / 6
 	else:
 		game_over_label.visible = true
 
@@ -99,3 +99,7 @@ func _on_exit_button_pressed() -> void:
 
 func _on_game_over_timer_timeout() -> void:
 	get_tree().change_scene_to_file("res://scenes/game_over.tscn")
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	audio_stream_player_2d.play()

@@ -110,6 +110,7 @@ layer = -1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 process_mode = 3
+visible = false
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 15
@@ -169,6 +170,7 @@ size_flags_vertical = 3
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="GameOverLabel" type="Label" parent="Interface"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -247,6 +249,18 @@ autostart = true
 wait_time = 3.0
 autostart = true
 
+[node name="Timer4" type="Timer" parent="Spawner/Timers"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer5" type="Timer" parent="Spawner/Timers"]
+wait_time = 3.0
+autostart = true
+
+[node name="Timer6" type="Timer" parent="Spawner/Timers"]
+wait_time = 3.0
+autostart = true
+
 [node name="Shader" type="CanvasLayer" parent="."]
 
 [node name="VHSShader" parent="Shader" instance=ExtResource("2_lbhrr")]
@@ -255,6 +269,10 @@ mouse_filter = 2
 [connection signal="timeout" from="GameOverTimer" to="." method="_on_game_over_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]
 [connection signal="timeout" from="Spawner/Timers/Timer" to="Spawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="Spawner/Timers/Timer2" to="Spawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="Spawner/Timers/Timer3" to="Spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Spawner/Timers/Timer4" to="Spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Spawner/Timers/Timer5" to="Spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Spawner/Timers/Timer6" to="Spawner" method="_on_timer_timeout"]
