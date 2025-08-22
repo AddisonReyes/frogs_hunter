@@ -40,6 +40,8 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.button_index != MOUSE_BUTTON_LEFT and not event.pressed:
 		return
 	
+	get_parent().get_parent().score += score
+	get_parent().get_parent().bullets += bullets
 	queue_free()
 
 
