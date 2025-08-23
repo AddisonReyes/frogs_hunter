@@ -13,6 +13,9 @@ config_version=5
 config/name="frogs_hunter"
 run/main_scene="uid://bl26c40sm3k31"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/fullsize=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
 
 [display]

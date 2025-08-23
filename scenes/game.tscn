@@ -249,18 +249,6 @@ autostart = true
 wait_time = 3.0
 autostart = true
 
-[node name="Timer4" type="Timer" parent="Spawner/Timers"]
-wait_time = 3.0
-autostart = true
-
-[node name="Timer5" type="Timer" parent="Spawner/Timers"]
-wait_time = 3.0
-autostart = true
-
-[node name="Timer6" type="Timer" parent="Spawner/Timers"]
-wait_time = 3.0
-autostart = true
-
 [node name="Shader" type="CanvasLayer" parent="."]
 
 [node name="VHSShader" parent="Shader" instance=ExtResource("2_lbhrr")]
@@ -273,6 +261,3 @@ mouse_filter = 2
 [connection signal="timeout" from="Spawner/Timers/Timer" to="Spawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="Spawner/Timers/Timer2" to="Spawner" method="_on_timer_timeout"]
 [connection signal="timeout" from="Spawner/Timers/Timer3" to="Spawner" method="_on_timer_timeout"]
-[connection signal="timeout" from="Spawner/Timers/Timer4" to="Spawner" method="_on_timer_timeout"]
-[connection signal="timeout" from="Spawner/Timers/Timer5" to="Spawner" method="_on_timer_timeout"]
-[connection signal="timeout" from="Spawner/Timers/Timer6" to="Spawner" method="_on_timer_timeout"]

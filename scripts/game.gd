@@ -12,6 +12,7 @@ extends Node2D
 @onready var spawner: Node2D = $Spawner
 
 var game_over: bool = false
+var n_timers: int = 1
 var bullets: int = 10
 
 var high_score: int = 0
@@ -84,6 +85,9 @@ func _process(delta: float) -> void:
 			bullets_label.add_theme_color_override("font_colot", Color(1, 1, 1)) 
 		
 		spawner.extra_speed = score / 6
+		if score / 1000 >= n_timers:
+			spawner.add_timer()
+			n_timers += 1
 	else:
 		game_over_label.visible = true
 
